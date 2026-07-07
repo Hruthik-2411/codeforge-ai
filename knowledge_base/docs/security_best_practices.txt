@@ -1,0 +1,14 @@
+AUTHENTICATION SECURITY
+Password storage: always hash passwords with bcrypt (cost factor 12+), Argon2id, or scrypt. Never store plain text or use MD5/SHA1 for passwords. Implement account lockout after 5-10 failed attempts with exponential backoff. Force strong passwords: minimum 8 characters, mix of types. Implement multi-factor authentication for sensitive operations.
+
+JWT SECURITY
+Sign JWTs with a strong secret (minimum 256 bits) or RSA/ECDSA private key. Set short expiry for access tokens (15-30 minutes). Validate all JWT claims: expiry (exp), issued at (iat), audience (aud), issuer (iss). Use refresh token rotation — invalidate refresh token after each use. Store refresh tokens in httpOnly, secure, SameSite=strict cookies. Maintain a token revocation list for logout functionality.
+
+API SECURITY
+Implement CORS with explicit allowed origins — never use wildcard in production. Add security headers: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Strict-Transport-Security. Use HTTPS everywhere — redirect all HTTP to HTTPS. Validate and sanitise all input. Use parameterised queries to prevent SQL injection. Implement request size limits to prevent DoS via large payloads.
+
+DATA PROTECTION
+Encrypt sensitive data at rest using AES-256. Encrypt all data in transit using TLS 1.2+. Apply principle of least privilege — users and services only access what they need. Mask sensitive data in logs (credit card numbers, passwords, tokens). Implement data retention policies — delete data when no longer needed. For PII compliance (GDPR), implement right to erasure and data portability.
+
+OWASP TOP 10 PREVENTION
+Injection: use parameterised queries, ORMs, input validation. Broken authentication: JWT best practices, MFA, account lockout. Sensitive data exposure: encryption at rest/transit, minimal data exposure. XML External Entities: disable XXE in XML parsers. Broken access control: server-side authorisation, IDOR prevention. Security misconfiguration: security headers, disable debug in production. Cross-site scripting: output encoding, CSP headers. Insecure deserialisation: validate serialised data, use safe formats. Known vulnerabilities: dependency scanning, regular updates. Insufficient logging: log auth events, access denied, input validation failures.

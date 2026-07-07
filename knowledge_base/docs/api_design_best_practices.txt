@@ -1,0 +1,23 @@
+REST API URL DESIGN
+Use nouns for resources, not verbs: /orders not /getOrders. Use plural names: /users not /user. Nest sub-resources: /users/{id}/orders for resources that belong to a parent. Keep URLs lowercase with hyphens: /menu-items not /menuItems. API versioning in the URL path: /api/v1/users — simple and explicit. Avoid deep nesting beyond two levels: /restaurants/{id}/menu-items is fine, /restaurants/{id}/menu-items/{id}/reviews/{id}/comments is too deep.
+
+HTTP METHOD SEMANTICS
+GET: retrieve data, idempotent, no body, safe (no side effects). POST: create new resource, returns 201, body contains new resource. PUT: full replacement of existing resource, idempotent. PATCH: partial update of existing resource, send only changed fields. DELETE: remove resource, returns 204 (no content), idempotent.
+
+HTTP STATUS CODE GUIDE
+200 OK: successful GET, PUT, PATCH. 201 Created: successful POST, include Location header pointing to new resource. 204 No Content: successful DELETE. 400 Bad Request: invalid request body, validation failed — include error details. 401 Unauthorized: missing or invalid authentication token. 403 Forbidden: authenticated but lacks permission for this action. 404 Not Found: resource does not exist. 409 Conflict: duplicate resource (e.g. email already registered). 422 Unprocessable Entity: valid syntax but business logic violation. 429 Too Many Requests: rate limit exceeded, include Retry-After header. 500 Internal Server Error: unexpected server failure.
+
+AUTHENTICATION PATTERNS
+JWT Bearer tokens: stateless, scalable, standard format. Include user ID and roles in payload. Set short expiry (15-30 minutes) for access tokens. Use refresh tokens (7-30 days) stored in httpOnly cookies to issue new access tokens. Never store sensitive data in JWT payload — it is base64 encoded, not encrypted. API Keys: for service-to-service authentication. Generate cryptographically random keys. Store hashed in database. OAuth 2.0: for third-party application access. Use Authorization Code flow for user-facing apps.
+
+RATE LIMITING
+Implement rate limiting at the API gateway level. Common strategies: fixed window (100 requests per minute), sliding window (more accurate), token bucket (handles bursts). Return 429 with Retry-After header when limit exceeded. Differentiate limits by: unauthenticated (stricter), authenticated user, premium tier. Common limits: 100 requests/minute for authenticated users, 20 requests/minute for unauthenticated.
+
+REQUEST VALIDATION
+Validate all input at the API boundary before any business logic. Reject requests with missing required fields immediately with 400. Validate data types, formats (email, phone), and ranges. Never trust client-supplied IDs for ownership checks — always verify against the authenticated user. Sanitise all string input to prevent injection attacks.
+
+PAGINATION
+Always paginate list endpoints — never return unbounded lists. Cursor-based pagination: use an opaque cursor (last seen ID or timestamp) — consistent under concurrent writes, scales better. Offset pagination: use limit and offset parameters — simpler but inconsistent under concurrent writes. Include total count and next page cursor in response. Default page size: 20-50 items. Maximum page size: 100-200 items.
+
+ERROR RESPONSE FORMAT
+Consistent error format across all endpoints. Include: error code (machine-readable string), message (human-readable), details (array of field-level errors for validation failures). Example: {"error": "VALIDATION_FAILED", "message": "Request validation failed", "details": [{"field": "email", "message": "Invalid email format"}]}

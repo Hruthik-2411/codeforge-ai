@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeForge AI — Build a food delivery platform called QuickEats.
+    Users c</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                         Roboto, sans-serif;
+            background: #0f1117;
+            color: #e6edf3;
+            line-height: 1.7;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+            border-bottom: 1px solid #30363d;
+            padding: 32px 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #8b949e;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Section cards */
+        .section {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #58a6ff;
+            border-bottom: 1px solid #21262d;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e6edf3;
+            margin: 20px 0 12px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin: 16px 0;
+        }
+
+        th {
+            background: #21262d;
+            color: #8b949e;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #21262d;
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #1c2128; }
+
+        /* Code / inline code */
+        code {
+            background: #21262d;
+            color: #ff7b72;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: 13px;
+        }
+
+        /* Blockquote for summary */
+        blockquote {
+            border-left: 3px solid #58a6ff;
+            padding: 12px 16px;
+            margin: 16px 0;
+            background: #1c2128;
+            border-radius: 0 6px 6px 0;
+            color: #8b949e;
+            font-style: italic;
+        }
+
+        /* Score badges */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-green  { background: #1a4731; color: #3fb950; }
+        .badge-yellow { background: #3d2e00; color: #d29922; }
+        .badge-red    { background: #3d1a1a; color: #f85149; }
+        .badge-blue   { background: #1a2f4a; color: #58a6ff; }
+
+        /* Finding severity colors */
+        .critical   { color: #f85149; font-weight: 600; }
+        .warning    { color: #d29922; font-weight: 600; }
+        .suggestion { color: #58a6ff; }
+
+        /* Lists */
+        ul, ol {
+            padding-left: 24px;
+            margin: 8px 0;
+        }
+
+        li { margin-bottom: 6px; color: #c9d1d9; }
+
+        p { margin: 8px 0; color: #c9d1d9; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: #484f58;
+            font-size: 13px;
+            border-top: 1px solid #21262d;
+            margin-top: 40px;
+        }
+
+        /* Metrics bar */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .metric-card {
+            background: #21262d;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #8b949e;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🔧 CodeForge AI — Project Blueprint</h1>
+    <p>Multi-Agent Software Engineering Platform &nbsp;|&nbsp;
+       llama-3.3-70b-versatile via Groq &nbsp;|&nbsp;
+       RAG: Qdrant + BAAI/bge-base-en-v1.5</p>
+</div>
+
+<div class="container">
+    <!-- Content rendered from markdown -->
+    <div id="content">
+        <div class="section"><h2>CodeForge AI — Project Blueprint</h2>
+
+<p><strong>Project:</strong> Build a food delivery platform called QuickEats.</p>
+<p>Users can browse restaurants, view menus, add i</p>
+<p><strong>Generated:</strong> 2026-07-05 21:27:03</p>
+<p><strong>Pipeline duration:</strong> 87.0s</p>
+<p><strong>Model:</strong> llama-3.3-70b-versatile via Groq</p>
+
+</div>
+
+<div class="section"><h2>Executive Summary</h2>
+
+<table><thead><tr>
+<th>Metric</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr>
+<td>Overall Quality</td>
+<td><strong>NEEDS_REVISION</strong></td>
+</tr>
+<tr>
+<td>Consistency Score</td>
+<td><strong>0.70 / 1.0</strong></td>
+</tr>
+<tr>
+<td>Critical Issues</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Approved for Implementation</td>
+<td><strong>⚠️ NO</strong></td>
+</tr>
+</tbody></table>
+
+<blockquote>The QuickEats blueprint has some inconsistencies and areas for improvement, including a critical issue with the architecture's failure handling mechanism. While the overall quality is good, revisions are needed to address these issues before implementation. The consistency score is 0.7, indicating that the artifacts are generally consistent, but some warnings and suggestions have been identified.</blockquote>
+
+</div>
+
+<div class="section"><h2>Execution Plan</h2>
+
+<p><strong>Project complexity:</strong> HIGH</p>
+
+<p>The QuickEats project is a food delivery platform that allows users to browse restaurants, view menus, add items to a cart, place orders, and track delivery in real time, while also enabling restaurant owners to manage their menus and view incoming orders, with the capacity to support 10,000 concurrent users and process payments via Stripe integration.</p>
+
+<table><thead><tr>
+<th>Task</th>
+<th>Agent</th>
+<th>Dependencies</th>
+</tr></thead><tbody>
+<tr>
+<td>task_001</td>
+<td>requirement</td>
+<td>none</td>
+</tr>
+<tr>
+<td>task_002</td>
+<td>architecture</td>
+<td>task_001</td>
+</tr>
+<tr>
+<td>task_003</td>
+<td>database</td>
+<td>task_002</td>
+</tr>
+<tr>
+<td>task_004</td>
+<td>api_design</td>
+<td>task_002</td>
+</tr>
+<tr>
+<td>task_005</td>
+<td>reviewer</td>
+<td>task<em>003, task</em>004</td>
+</tr>
+</tbody></table>
+
+</div>
+
+<div class="section"><h2>Requirements Analysis</h2>
+
+<h3>Functional Requirements</h3>
+
+<ol>
+<li>Users can browse restaurants</li>
+<li>Users can view menus</li>
+<li>Users can add items to a cart</li>
+<li>Users can place orders</li>
+<li>Users can track delivery in real time</li>
+<li>The system must send order confirmation emails</li>
+<li>Restaurant owners can manage their menus</li>
+<li>Restaurant owners can view incoming orders</li>
+<li>The system must authenticate users</li>
+<li>The system must authorize restaurant owners to manage their menus</li>
+</ul>
+
+<h3>Non-Functional Requirements</h3>
+
+<ul>
+<li>API response time under 200ms for 95th percentile</li>
+<li>Support 10,000 concurrent users</li>
+<li>Process payments via Stripe integration with a success rate of 99.9%</li>
+<li>System availability of 99.95% uptime per month</li>
+<li>Average order processing time under 5 seconds</li>
+</ul>
+
+<h3>Constraints</h3>
+
+<ul>
+<li>Must integrate with Stripe for payment processing</li>
+<li>Must support iOS and Android mobile platforms</li>
+<li>System must comply with GDPR for EU users</li>
+<li>Must use a relational database for storing user and order data</li>
+<li>Must use a cloud-based infrastructure for scalability</li>
+</ul>
+
+<h3>Open Questions</h3>
+
+<ul>
+<li>❓ Is real-time order tracking via WebSocket or polling?</li>
+<li>❓ What is the expected average order value?</li>
+<li>❓ Should restaurant owners have a web dashboard or mobile app?</li>
+<li>❓ How will user authentication be implemented?</li>
+<li>❓ What is the process for handling payment failures or disputes?</li>
+</ul>
+
+<h3>Priority MVP Features</h3>
+
+<ul>
+<li>🎯 Users can place orders</li>
+<li>🎯 Users can track delivery in real time</li>
+<li>🎯 Restaurant owners can manage their menus</li>
+<li>🎯 The system must send order confirmation emails</li>
+<li>🎯 The system must authenticate users</li>
+</ul>
+
+</div>
+
+<div class="section"><h2>System Architecture</h2>
+
+<p><strong>Architecture style:</strong> <code>microservices</code></p>
+
+<p><strong>Rationale:</strong> The non-functional requirement of supporting 10,000 concurrent users and processing payments via Stripe integration with a success rate of 99.9% drives the decision to use a microservices architecture. This style allows for independent scaling per service, technology flexibility, and fault isolation, which are crucial for meeting the high concurrency and availability requirements.</p>
+
+<h3>Components</h3>
+
+<table><thead><tr>
+<th>Component</th>
+<th>Technology</th>
+<th>Responsibility</th>
+</tr></thead><tbody>
+<tr>
+<td>Order Management Service</td>
+<td>FastAPI</td>
+<td>Manages the lifecycle of orders, including creation, payment processing, and sta</td>
+</tr>
+<tr>
+<td>Payment Gateway Service</td>
+<td>Node.js with Express</td>
+<td>Handles payment processing via Stripe integration</td>
+</tr>
+<tr>
+<td>Restaurant Service</td>
+<td>Spring Boot</td>
+<td>Manages restaurant data, including menus and orders</td>
+</tr>
+<tr>
+<td>User Service</td>
+<td>FastAPI</td>
+<td>Manages user data, including authentication and authorization</td>
+</tr>
+<tr>
+<td>API Gateway</td>
+<td>NGINX</td>
+<td>Acts as the entry point for client requests, routing them to the appropriate mic</td>
+</tr>
+</tbody></table>
+
+<h3>Technology Stack</h3>
+
+<table><thead><tr>
+<th>Layer</th>
+<th>Technology</th>
+</tr></thead><tbody>
+<tr>
+<td>Frontend</td>
+<td>React 18 with TypeScript</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>FastAPI, Node.js with Express, Spring Boot</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Redis</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>RabbitMQ</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>OAuth 2.0 with JWT</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Kubernetes on AWS</td>
+</tr>
+</tbody></table>
+
+<h3>Scalability</h3>
+
+<p>The system scales horizontally by adding more instances of each microservice as needed. The API Gateway routes requests to the appropriate microservice, which can be scaled independently. The use of a message queue (RabbitMQ) allows for asynchronous processing and helps to handle high volumes of requests. The database (PostgreSQL) is designed to handle high concurrency and can be scaled vertically or horizontally as needed.</p>
+
+<h3>Security Considerations</h3>
+
+<ul>
+<li>Authentication is handled using OAuth 2.0 with JWT, which provides secure authentication and authorization</li>
+<li>Data encryption is used to protect sensitive data, both in transit (using HTTPS) and at rest (using encryption at the database level)</li>
+<li>API security is ensured through the use of rate limiting, input validation, and CORS</li>
+</ul>
+
+</div>
+
+<div class="section"><h2>Database Schema</h2>
+
+<p><strong>Database:</strong> PostgreSQL</p>
+
+<h3>Table: <code>users</code></h3>
+
+<p><em>User information</em></p>
+
+<table><thead><tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Key</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>🔑 PK</td>
+<td>Unique user identifier</td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td><code>VARCHAR(255)</code></td>
+<td>NO</td>
+<td></td>
+<td>User email address</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>VARCHAR(255)</code></td>
+<td>NO</td>
+<td></td>
+<td>User password hash</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>User creation timestamp</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>User update timestamp</td>
+</tr>
+</tbody></table>
+
+<p><strong>Indexes:</strong> <code>email</code>, <code>id</code></p>
+
+<h3>Table: <code>restaurants</code></h3>
+
+<p><em>Restaurant information</em></p>
+
+<table><thead><tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Key</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>🔑 PK</td>
+<td>Unique restaurant identifier</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>VARCHAR(255)</code></td>
+<td>NO</td>
+<td></td>
+<td>Restaurant name</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td><code>TEXT</code></td>
+<td>NO</td>
+<td></td>
+<td>Restaurant address</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>Restaurant creation timestamp</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>Restaurant update timestamp</td>
+</tr>
+</tbody></table>
+
+<p><strong>Indexes:</strong> <code>name</code>, <code>id</code></p>
+
+<h3>Table: <code>menu_items</code></h3>
+
+<p><em>Menu item information</em></p>
+
+<table><thead><tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Key</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>🔑 PK</td>
+<td>Unique menu item identifier</td>
+</tr>
+<tr>
+<td><code>restaurant_id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>→ restaurants.id</td>
+<td>Foreign key referencing the restaurant</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>VARCHAR(255)</code></td>
+<td>NO</td>
+<td></td>
+<td>Menu item name</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>DECIMAL(10,2)</code></td>
+<td>NO</td>
+<td></td>
+<td>Menu item price</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>Menu item creation timestamp</td>
+</tr>
+</tbody></table>
+
+<p><strong>Indexes:</strong> <code>restaurant_id</code>, <code>id</code></p>
+
+<h3>Table: <code>orders</code></h3>
+
+<p><em>Order information</em></p>
+
+<table><thead><tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Key</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>🔑 PK</td>
+<td>Unique order identifier</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>→ users.id</td>
+<td>Foreign key referencing the user</td>
+</tr>
+<tr>
+<td><code>restaurant_id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>→ restaurants.id</td>
+<td>Foreign key referencing the restaurant</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td><code>DECIMAL(10,2)</code></td>
+<td>NO</td>
+<td></td>
+<td>Order total</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>Order creation timestamp</td>
+</tr>
+</tbody></table>
+
+<p><strong>Indexes:</strong> <code>user<em>id</code>, <code>restaurant</em>id</code>, <code>id</code></p>
+
+<h3>Table: <code>order_items</code></h3>
+
+<p><em>Order item information</em></p>
+
+<table><thead><tr>
+<th>Column</th>
+<th>Type</th>
+<th>Nullable</th>
+<th>Key</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>🔑 PK</td>
+<td>Unique order item identifier</td>
+</tr>
+<tr>
+<td><code>order_id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>→ orders.id</td>
+<td>Foreign key referencing the order</td>
+</tr>
+<tr>
+<td><code>menu<em>item</em>id</code></td>
+<td><code>UUID</code></td>
+<td>NO</td>
+<td>→ menu_items.id</td>
+<td>Foreign key referencing the menu item</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td><code>INTEGER</code></td>
+<td>NO</td>
+<td></td>
+<td>Order item quantity</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td><code>TIMESTAMP WITH TIME ZONE</code></td>
+<td>NO</td>
+<td></td>
+<td>Order item creation timestamp</td>
+</tr>
+</tbody></table>
+
+<p><strong>Indexes:</strong> <code>order<em>id</code>, <code>menu</em>item_id</code>, <code>id</code></p>
+
+<h3>Relationships</h3>
+
+<ul>
+<li>One user has many orders (users.id → orders.user_id)</li>
+<li>One restaurant has many menu items (restaurants.id → menu<em>items.restaurant</em>id)</li>
+<li>One order has many order items (orders.id → order<em>items.order</em>id)</li>
+<li>One order item belongs to one menu item (order<em>items.menu</em>item<em>id → menu</em>items.id)</li>
+<li>One order belongs to one user (orders.user_id → users.id)</li>
+<li>One order belongs to one restaurant (orders.restaurant_id → restaurants.id)</li>
+</ul>
+
+<h3>Design Decisions</h3>
+
+<ul>
+<li>Used UUID instead of integer IDs for distributed insert safety and to avoid collisions</li>
+<li>Used DECIMAL(10,2) for monetary amounts to ensure precise calculations and avoid floating-point precision issues</li>
+<li>Used TIMESTAMP WITH TIME ZONE for timestamps to handle time zone differences and ensure accurate date and time representations</li>
+<li>Indexed foreign key columns to improve query performance and reduce join times</li>
+<li>Used a separate table for order items to allow for multiple items per order and to improve data normalization</li>
+</ul>
+
+</div>
+
+<div class="section"><h2>API Design</h2>
+
+<p><strong>Base URL:</strong> <code>/api/v1</code></p>
+<p><strong>Authentication:</strong> OAuth 2.0 with JWT</p>
+<p><strong>Rate Limiting:</strong> 100 requests/minute per authenticated user</p>
+<p><strong>Versioning:</strong> URL path</p>
+
+<h3>Endpoints</h3>
+
+<table><thead><tr>
+<th>Method</th>
+<th>Path</th>
+<th>Auth</th>
+<th>Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/users</code></td>
+<td>🌐</td>
+<td>Register a new user</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/users/login</code></td>
+<td>🌐</td>
+<td>Login an existing user</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/restaurants</code></td>
+<td>🌐</td>
+<td>List all restaurants</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/restaurants/{restaurant_id}/menu-items</code></td>
+<td>🌐</td>
+<td>List menu items for a restaurant</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/orders</code></td>
+<td>🔒</td>
+<td>Create a new order</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/orders/{order_id}</code></td>
+<td>🔒</td>
+<td>Get an order by ID</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/users/{user_id}/orders</code></td>
+<td>🔒</td>
+<td>List orders for a user</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/orders/{order_id}/cancel</code></td>
+<td>🔒</td>
+<td>Cancel an order</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/restaurants/{restaurant_id}/orders</code></td>
+<td>🔒</td>
+<td>List orders for a restaurant</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/menu-items/{menu<em>item</em>id}</code></td>
+<td>🔒</td>
+<td>Update a menu item</td>
+</tr>
+</tbody></table>
+
+</div>
+
+<div class="section"><h2>Review Findings</h2>
+
+<h3>🚨 Criticals</h3>
+
+<p><strong>[ARCHITECTURE]</strong> The architecture does not specify how to handle failures in the Payment Gateway Service, which may cause issues with payment processing</p>
+<blockquote><strong>Fix:</strong> Add a failure handling mechanism for the Payment Gateway Service to ensure reliable payment processing</blockquote>
+
+<h3>⚠️ Warnings</h3>
+
+<p><strong>[DATABASE]</strong> No index on orders.user_id, which may cause performance issues with frequent queries filtering by user</p>
+<blockquote><strong>Fix:</strong> Add an index on orders.user_id to improve query performance</blockquote>
+
+<p><strong>[DATABASE]</strong> The database schema does not include a table for storing delivery information, which is required for tracking delivery in real-time</p>
+<blockquote><strong>Fix:</strong> Add a table to the database schema to store delivery information</blockquote>
+
+<h3>💡 Suggestions</h3>
+
+<p><strong>[API_DESIGN]</strong> No endpoint for retrieving a user's order history with pagination</p>
+<blockquote><strong>Fix:</strong> Add a GET endpoint for retrieving a user's order history with pagination to improve user experience</blockquote>
+
+<p><strong>[API_DESIGN]</strong> The API does not include an endpoint for restaurant owners to update their menu items in bulk</p>
+<blockquote><strong>Fix:</strong> Add a PATCH endpoint for restaurant owners to update their menu items in bulk to improve efficiency</blockquote>
+
+</div>
+
+<div class="section"><h2>Pipeline Performance</h2>
+
+<table><thead><tr>
+<th>Agent</th>
+<th>Duration</th>
+<th>LLM Time</th>
+<th>Output Tokens</th>
+<th>Attempts</th>
+</tr></thead><tbody>
+<tr>
+<td>planner</td>
+<td>1961ms</td>
+<td>1961ms</td>
+<td>385</td>
+<td>1</td>
+</tr>
+<tr>
+<td>requirement</td>
+<td>1841ms</td>
+<td>1841ms</td>
+<td>443</td>
+<td>1</td>
+</tr>
+<tr>
+<td>architecture</td>
+<td>2151ms</td>
+<td>2151ms</td>
+<td>611</td>
+<td>1</td>
+</tr>
+<tr>
+<td>database</td>
+<td>13751ms</td>
+<td>13751ms</td>
+<td>1750</td>
+<td>1</td>
+</tr>
+<tr>
+<td>api_design</td>
+<td>24446ms</td>
+<td>24445ms</td>
+<td>1148</td>
+<td>1</td>
+</tr>
+<tr>
+<td>reviewer</td>
+<td>16280ms</td>
+<td>16280ms</td>
+<td>442</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>60431ms</strong></td>
+<td></td>
+<td><strong>4779</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+
+</div>
+
+<p><em>Generated by CodeForge AI — Multi-Agent Software Engineering Platform</em></p>
+
+<p><em>Agents: Planner → Requirement → Architecture → Database → API Design → Reviewer</em></p>
+
+<p><em>LLM: llama-3.3-70b-versatile via Groq | RAG: Qdrant + BAAI/bge-base-en-v1.5</em></p>
+    </div>
+</div>
+
+<div class="footer">
+    Generated by CodeForge AI &nbsp;·&nbsp;
+    Agents: Planner → Requirement → Architecture → Database → API Design → Reviewer
+</div>
+
+</body>
+</html>

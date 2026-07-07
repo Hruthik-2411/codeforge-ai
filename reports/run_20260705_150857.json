@@ -1,0 +1,78 @@
+{
+  "project_idea": "Build a food delivery platform called QuickEats.\n    Users can browse restaurants, view menus, add items to a cart,\n    place orders, and track delivery in real time.\n    Restaurant owners can manage their menus and view incoming orders.\n    The platform should support 10,000 concurrent users and\n    process payments via Stripe integration.",
+  "run_timestamp": "2026-07-05T15:08:57.288796",
+  "total_duration_seconds": 1.520599,
+  "pipeline_state": {
+    "project_idea": "Build a food delivery platform called QuickEats.\n    Users can browse restaurants, view menus, add items to a cart,\n    place orders, and track delivery in real time.\n    Restaurant owners can manage their menus and view incoming orders.\n    The platform should support 10,000 concurrent users and\n    process payments via Stripe integration.",
+    "execution_plan": {
+      "project_summary": "The QuickEats project is a food delivery platform where users can browse restaurants, view menus, add items to a cart, place orders, and track delivery in real time, while restaurant owners can manage their menus and view incoming orders, with the platform supporting 10,000 concurrent users and processing payments via Stripe integration.",
+      "tasks": [
+        {
+          "task_id": "task_001",
+          "agent": "requirement",
+          "description": "Extracts functional requirements, non-functional requirements, constraints, and ambiguities from the QuickEats project idea",
+          "depends_on": []
+        },
+        {
+          "task_id": "task_002",
+          "agent": "architecture",
+          "description": "Designs the system architecture, selects technology stack, defines components and their interactions for the QuickEats platform",
+          "depends_on": [
+            "task_001"
+          ]
+        },
+        {
+          "task_id": "task_003",
+          "agent": "database",
+          "description": "Designs the database schema, defines tables, columns, relationships, and indexing strategy for the QuickEats platform",
+          "depends_on": [
+            "task_002"
+          ]
+        },
+        {
+          "task_id": "task_004",
+          "agent": "api_design",
+          "description": "Designs the REST API endpoints, request/response schemas, authentication, and rate limiting for the QuickEats platform",
+          "depends_on": [
+            "task_002"
+          ]
+        },
+        {
+          "task_id": "task_005",
+          "agent": "reviewer",
+          "description": "Reviews all generated artifacts for consistency, completeness, and correctness",
+          "depends_on": [
+            "task_003",
+            "task_004"
+          ]
+        }
+      ],
+      "estimated_complexity": "high"
+    },
+    "requirements": null,
+    "architecture": null,
+    "db_schema": null,
+    "api_design": null,
+    "review_report": null,
+    "completed_agents": [
+      "planner",
+      "requirement_stub",
+      "architecture_stub",
+      "database_stub",
+      "api_design_stub",
+      "reviewer_stub"
+    ],
+    "errors": [],
+    "agent_metrics": [
+      {
+        "agent": "planner",
+        "total_duration_ms": 1501.9992000015918,
+        "llm_duration_ms": 1501.5536999853794,
+        "input_tokens": 995,
+        "output_tokens": 375,
+        "attempts": 1,
+        "success": true
+      }
+    ]
+  }
+}

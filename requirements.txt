@@ -1,0 +1,10 @@
+langchain-core==0.2.10
+langgraph==0.1.19
+langchain-groq==0.1.6
+pydantic==2.7.1
+qdrant-client==1.9.1
+sentence-transformers==3.0.0
+python-dotenv==1.0.1
+groq==0.8.0
+aiohttp==3.9.5
+tiktoken==0.7.0

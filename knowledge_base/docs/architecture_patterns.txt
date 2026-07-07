@@ -1,0 +1,17 @@
+MONOLITHIC ARCHITECTURE
+A monolithic application is built as a single deployable unit. All components share the same process and memory space. Best suited for small teams, early-stage startups, and applications with low complexity. Advantages: simple deployment, easy debugging, no network latency between components. Disadvantages: scaling requires scaling the entire application, technology lock-in, large codebase becomes hard to maintain. Choose monolith when: team is under 10 engineers, application is in early validation stage, or bounded contexts are unclear.
+
+MICROSERVICES ARCHITECTURE
+Microservices split an application into small independent services, each owning its data and running as a separate process. Services communicate via APIs or message queues. Best suited for large teams, high-scale applications, and well-understood domains. Advantages: independent scaling per service, technology flexibility, fault isolation. Disadvantages: distributed systems complexity, network latency, data consistency challenges. Choose microservices when: different parts of the system have different scaling needs, teams are large enough to own separate services, or domain boundaries are clear. Each service should be small enough to be rewritten in two weeks.
+
+LAYERED ARCHITECTURE
+The layered pattern organises code into horizontal layers: presentation, business logic, and data access. Each layer only communicates with adjacent layers. Well-suited for enterprise applications with complex business rules. Advantages: clear separation of concerns, testability, familiar to most developers. Disadvantages: can lead to thick layers, potential for bypassing layers.
+
+EVENT-DRIVEN ARCHITECTURE
+Components communicate by publishing and consuming events via a message broker (Kafka, RabbitMQ). Producers don't know about consumers. Best for high-throughput async workflows, audit logging, and decoupled integrations. Advantages: loose coupling, high throughput, natural audit trail. Disadvantages: eventual consistency, complex debugging, message ordering challenges.
+
+SERVERLESS ARCHITECTURE
+Functions as a Service (FaaS) — code runs in stateless functions triggered by events. No server management. Best for variable workloads, event processing, and APIs with unpredictable traffic. Advantages: auto-scaling, pay per execution, no infrastructure management. Disadvantages: cold start latency, execution time limits, vendor lock-in.
+
+TECHNOLOGY SELECTION PRINCIPLES
+Backend framework selection: FastAPI for Python async APIs, Express for Node.js, Spring Boot for Java enterprise. Choose based on team expertise and performance requirements. Database selection: PostgreSQL for relational data with complex queries, MongoDB for document data with flexible schemas, Redis for caching and session storage, Cassandra for high-write time-series data. Message queue selection: RabbitMQ for task queues, Kafka for event streaming and high-throughput pipelines.

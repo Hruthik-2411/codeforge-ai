@@ -1,0 +1,23 @@
+DATABASE NORMALISATION
+First Normal Form (1NF): eliminate repeating groups, ensure atomic values. Second Normal Form (2NF): remove partial dependencies on composite keys. Third Normal Form (3NF): remove transitive dependencies. For OLTP systems, normalise to 3NF to reduce data duplication. For reporting systems, controlled denormalisation improves query performance.
+
+PRIMARY KEY DESIGN
+Integer auto-increment (SERIAL/BIGSERIAL): simple, compact, sequential. Use when a single service owns all inserts. UUID (UUID v4): random, globally unique across distributed systems. Use when records are created across multiple services or databases. UUID v7: time-ordered UUID, maintains insert performance of sequential IDs with global uniqueness of UUID v4. Never use business data as primary keys (email, username) — they change.
+
+INDEXING STRATEGY
+Create indexes on: foreign key columns (always), columns used in WHERE clauses frequently, columns used in ORDER BY on large tables, columns used in JOIN conditions. Avoid indexes on: columns with very low cardinality (boolean flags), columns rarely used in queries, small tables where full scan is faster. Composite indexes: column order matters — put the most selective column first. Partial indexes: index only rows matching a condition (WHERE status = 'active') to reduce index size.
+
+FOREIGN KEY CONSTRAINTS
+Always declare foreign keys explicitly. This enforces referential integrity at the database level — the database rejects inserts that violate relationships. Without FK constraints, orphaned records accumulate silently. Cascade options: ON DELETE CASCADE (delete children with parent), ON DELETE SET NULL (nullify FK on parent delete), ON DELETE RESTRICT (prevent parent delete if children exist).
+
+MONETARY VALUES
+Never store money as FLOAT or DOUBLE — floating point arithmetic introduces rounding errors. Use DECIMAL(10,2) for amounts up to 99,999,999.99. Use DECIMAL(15,2) for large amounts. Store all amounts in the smallest currency unit (cents) as INTEGER when possible — avoids decimal arithmetic entirely.
+
+TIMESTAMP BEST PRACTICES
+Always use TIMESTAMP WITH TIME ZONE (TIMESTAMPTZ in PostgreSQL) — stores in UTC, displays in configured timezone. Never use TIMESTAMP WITHOUT TIME ZONE — timezone-naive comparisons cause subtle bugs. Add created_at and updated_at to every table. Use server_default=func.now() so the database sets these, not the application — prevents clock skew bugs in distributed deployments.
+
+SOFT DELETE PATTERN
+Instead of deleting records, add a deleted_at TIMESTAMP column. Set it to NOW() on "delete". Filter WHERE deleted_at IS NULL in all queries. Benefits: data recovery, audit trail, referential integrity preservation. Drawback: all queries need the filter. Add a partial index WHERE deleted_at IS NULL to maintain query performance.
+
+DATABASE CONNECTION POOLING
+Always use connection pooling in production. Opening a new database connection takes 5-50ms. A connection pool maintains a set of pre-opened connections. PgBouncer is the standard PostgreSQL connection pooler. SQLAlchemy's built-in pool works for single-server deployments. Pool size formula: (number_of_cpu_cores * 2) + number_of_disk_spindles. For cloud databases, check the maximum connections limit.

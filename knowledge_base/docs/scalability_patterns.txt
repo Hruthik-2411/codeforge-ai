@@ -1,0 +1,20 @@
+HORIZONTAL VS VERTICAL SCALING
+Vertical scaling: increase CPU/RAM of existing server. Simple but has limits and creates single point of failure. Horizontal scaling: add more server instances behind a load balancer. More complex but theoretically unlimited scale. Design for horizontal scaling from day one: keep application stateless (no session data in memory), use external cache for shared state, use external database for persistence.
+
+CACHING STRATEGIES
+Cache-aside (lazy loading): application checks cache first, loads from DB on miss, writes to cache. Most common pattern. Write-through: write to cache and DB simultaneously. Consistent but higher write latency. Write-behind: write to cache immediately, sync to DB asynchronously. Fast writes but risk of data loss. Cache invalidation: time-based expiry (TTL) for data that changes infrequently. Event-based invalidation for real-time consistency. Cache granularity: cache computed results, not raw DB rows. Cache at the right level: CDN for static assets, application cache for computed data, database query cache for complex queries.
+
+REDIS USE CASES
+Session storage: fast key-value with expiry. Rate limiting: increment counters with TTL. Pub/Sub: real-time notifications. Distributed locks: prevent concurrent execution. Leaderboards: sorted sets for ranking. Queue: list-based task queue. Cache: most popular use case with TTL-based expiry.
+
+DATABASE SCALING
+Read replicas: route read queries to replicas, writes to primary. Reduces load on primary for read-heavy workloads. Connection pooling: PgBouncer reduces connection overhead. Sharding: split data across multiple database instances by a shard key. Complex — avoid until necessary. Query optimisation: explain-analyse every slow query, add appropriate indexes, avoid N+1 queries by using JOINs or eager loading.
+
+ASYNC PROCESSING
+Move long-running operations off the request path. Use a task queue (Celery + Redis, RQ, or cloud-managed queues). Examples: sending emails, processing images, generating reports, third-party API calls. Return a job ID immediately, let client poll for completion or use webhooks. This keeps API response times fast regardless of background work duration.
+
+LOAD BALANCING
+Distribute traffic across multiple application instances. Algorithms: round-robin (equal distribution), least connections (route to least busy), IP hash (consistent routing by client IP for session affinity). Health checks: load balancer removes unhealthy instances automatically. Session affinity (sticky sessions): route same client to same instance — avoid this if possible, use external session storage instead.
+
+CONTENT DELIVERY NETWORK
+CDN caches static assets (images, CSS, JS) at edge locations close to users. Reduces latency by serving from nearest edge node. Reduces origin server load. Use CDN for: all static assets, API responses that are public and cacheable, large file downloads. Set appropriate Cache-Control headers. CDN origin: your load balancer or storage service.
